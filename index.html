@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Berlingo 線上選配</title><style>body{font-family:sans-serif;background:#111;color:#eee;display:grid;place-items:center;height:100vh;margin:0}</style></head><body><p>Berlingo 載入中…</p><script>
+const parts=["part00.txt", "part01.txt", "part02.txt", "part03.txt", "part04.txt", "part05.txt", "part06.txt", "part07.txt", "part08.txt", "part09.txt", "part10.txt", "part11.txt", "part12.txt", "part13.txt", "part14.txt", "part15.txt", "part16.txt", "part17.txt", "part18.txt"];
+(async()=>{try{let s='';for(const p of parts){const r=await fetch(p);if(!r.ok)throw new Error(p+' '+r.status);s+=await r.text();}
+const bin=atob(s);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+const html=new TextDecoder('utf-8').decode(bytes);
+document.open();document.write(html);document.close();
+}catch(e){document.body.innerHTML='<p>載入失敗，請重新整理</p>';console.error(e);}})();
+</script></body></html>
